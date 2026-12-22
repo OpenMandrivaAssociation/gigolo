@@ -3,16 +3,13 @@
 
 Summary:	Frontend for GIO/GVFS
 Name:		gigolo
-Version:	0.5.4
+Version:	0.6.1
 Release:	1
 License:	GPLv2+
 Group:		Graphical desktop/Xfce
 Url:		https://www.xfce.org
 Source0:	https://archive.xfce.org/src/apps/gigolo/%{url_ver}/gigolo-%{version}.tar.bz2
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
+BuildRequires:	meson
 BuildRequires:	make
 BuildRequires:	intltool
 BuildRequires:	pkgconfig(gtk+-3.0)
@@ -31,18 +28,18 @@ and manage bookmarks of such.
 %autosetup -p1
 
 %build
-%configure
-%make_build
+%meson
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 rm -rf %{_docdir}/%{name}
 
 %find_lang %{name} %{name}.lang
 
 %files -f %{name}.lang
-%doc AUTHORS ChangeLog TODO COPYING NEWS README.md
+%doc AUTHORS TODO COPYING NEWS README.md
 %{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_mandir}/man1/*
