@@ -39,7 +39,7 @@ rm -rf %{_docdir}/%{name}
 %find_lang %{name} %{name}.lang
 
 %files -f %{name}.lang
-%doc AUTHORS TODO COPYING NEWS README.md
+%doc AUTHORS TODO COPYING ChangeLog NEWS README.md
 %{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_mandir}/man1/*
